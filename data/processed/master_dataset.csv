@@ -1,0 +1,6 @@
+city,aqi,pm25,pm10,no2,o3,co,so2,aqi_category,temperature,feels_like,humidity,wind_speed,pressure,description,heat_index,pollution_load,risk_level,collected_at
+Delhi,173,173,161,17.1,31.5,5.2,14.3,Unhealthy,29.88,28.04,13,3.65,1012,clear sky,26.308999999999997,138.22,3,2026-03-02T11:58:45.134322
+Mumbai,73,73,49,2.2,11.6,2.3,14.9,Moderate,27.36,27.56,47,1.45,1013,clear sky,24.911,51.64,1,2026-03-02T11:58:45.134322
+Pune,232,232,138,198.0,61.0,51.0,8.35,Very Unhealthy,29.9,28.31,24,2.61,1014,clear sky,26.692,197.0,4,2026-03-02T11:58:45.134322
+Chennai,123,123,68,0.5,7.0,9.8,2.3,Unhealthy for Sensitive,28.77,29.48,51,4.09,1012,clear sky,26.453,82.0,2,2026-03-02T11:58:45.134322
+Kolkata,149,149,81,13.0,9.0,5.1,2.4,Unhealthy for Sensitive,32.71,32.57,36,1.18,1009,broken clouds,29.898000000000003,101.4,2,2026-03-02T11:58:45.134322
