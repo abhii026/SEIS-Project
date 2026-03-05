@@ -1,5 +1,23 @@
+# ─── Environment Variables ───
 .env
+
+# ─── Python Cache ───
 __pycache__/
-*.pkl
+*.pyc
+*.pyo
+*.pyd
+
+# ─── Jupyter Notebook ───
 .ipynb_checkpoints/
-data/raw/
+
+# ─── Database ───
+*.db
+*.sqlite3
+
+# ─── OS Files ───
+.DS_Store
+Thumbs.db
+
+# ─── Virtual Environment ───
+venv/
+.env/

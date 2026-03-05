@@ -1,13 +1,17 @@
 # ─── config/settings.py ───
-# Central configuration for SEIS Project
 import os
+from dotenv import load_dotenv
 
-# ─── API Keys ───
-OPENWEATHER_KEY = "your-openweathermap-key-here"
-WAQI_TOKEN      = "your-waqi-token-here"
+# ─── Load .env from project root ───
+BASE_DIR    = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+dotenv_path = os.path.join(BASE_DIR, ".env")
+load_dotenv(dotenv_path)
+
+# ─── API Keys (loaded from .env) ───
+OPENWEATHER_KEY = os.getenv("OPENWEATHER_KEY", "")
+WAQI_TOKEN      = os.getenv("WAQI_TOKEN", "")
 
 # ─── Paths ───
-BASE_DIR  = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW_DIR   = os.path.join(BASE_DIR, "data", "raw")
 PROC_DIR  = os.path.join(BASE_DIR, "data", "processed")
 DB_PATH   = os.path.join(BASE_DIR, "data", "seis.db")
@@ -15,16 +19,17 @@ FIG_DIR   = os.path.join(BASE_DIR, "reports", "figures")
 MODEL_DIR = os.path.join(BASE_DIR, "models")
 
 # ─── Cities ───
-CITIES      = ["Mumbai", "Delhi", "Pune", "Chennai", "Kolkata"]
+CITIES = ["Mumbai", "Delhi", "Pune", "Chennai", "Kolkata"]
+
 CITY_COORDS = {
-    "Mumbai":  (19.0760, 72.8777),
-    "Delhi":   (28.6139, 77.2090),
-    "Pune":    (18.5204, 73.8567),
+    "Mumbai" : (19.0760, 72.8777),
+    "Delhi"  : (28.6139, 77.2090),
+    "Pune"   : (18.5204, 73.8567),
     "Chennai": (13.0827, 80.2707),
     "Kolkata": (22.5726, 88.3639)
 }
 
-# ─── City Name Mapping ───
+# ─── City Mapping (WAQI station names → main city) ───
 CITY_MAP = {
     "Delhi"     : "Delhi",
     "Kurla"     : "Mumbai",
@@ -33,7 +38,7 @@ CITY_MAP = {
     "Ballygunge": "Kolkata"
 }
 
-# ─── AQI Categories ───
+# ─── AQI Category ───
 def aqi_category(aqi):
     if   aqi <= 50  : return "Good"
     elif aqi <= 100 : return "Moderate"
@@ -42,7 +47,7 @@ def aqi_category(aqi):
     elif aqi <= 300 : return "Very Unhealthy"
     else            : return "Hazardous"
 
-# ─── Risk Level ───
+# ─── Risk Level (for ML classification) ───
 def risk_level(aqi):
     if   aqi <= 50  : return 0
     elif aqi <= 100 : return 1
@@ -50,7 +55,7 @@ def risk_level(aqi):
     elif aqi <= 200 : return 3
     else            : return 4
 
-# ─── AQI Colors for Visualization ───
+# ─── AQI Colors for plots ───
 AQI_COLORS = {
     "Good"                    : "#00e400",
     "Moderate"                : "#ffff00",
@@ -62,11 +67,17 @@ AQI_COLORS = {
 
 # ─── WHO Safe Limits (µg/m³) ───
 WHO_LIMITS = {
-    "pm25" : 15,
-    "pm10" : 45,
-    "no2"  : 25,
-    "o3"   : 100,
-    "so2"  : 40
+    "pm25": 15,
+    "pm10": 45,
+    "no2" : 25,
+    "o3"  : 100,
+    "so2" : 40
 }
 
-print("✅ SEIS Settings loaded successfully!")
+# ─── Verify loading ───
+if __name__ == "__main__":
+    print(f"BASE_DIR        : {BASE_DIR}")
+    print(f"dotenv_path     : {dotenv_path}")
+    print(f"WAQI_TOKEN      : '{WAQI_TOKEN}'")
+    print(f"OPENWEATHER_KEY : '{OPENWEATHER_KEY}'")
+    print(f"Keys loaded     : {'✅' if WAQI_TOKEN and OPENWEATHER_KEY else '❌ Empty!'}")
